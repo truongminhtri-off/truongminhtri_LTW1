@@ -3,10 +3,6 @@ require_once __DIR__ . "/dao/StudentDAO.php";
 $studentDAO = new StudentDAO();
 $students = $studentDAO->getAll();
 require_once __DIR__ . "/includes/header.php";
-
-// Ảnh đại diện SVG tích hợp sẵn (không bao giờ lỗi mạng)
-$avatarMale = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%230d6efd'/><circle cx='50' cy='38' r='18' fill='%23ffffff'/><path d='M20 88 C20 65, 80 65, 80 88' fill='%23ffffff'/></svg>";
-$avatarFemale = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23e83e8c'/><circle cx='50' cy='38' r='18' fill='%23ffffff'/><path d='M20 88 C20 65, 80 65, 80 88' fill='%23ffffff'/></svg>";
 ?>
 <main class="container" style="margin-bottom: 40px;">
     <section class="card">
@@ -18,7 +14,6 @@ $avatarFemale = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0
             <thead class="table-dark">
                 <tr>
                     <th width="60">STT</th>
-                    <th width="80" class="text-center">Ảnh</th>
                     <th>Mã SV</th>
                     <th>Họ và tên</th>
                     <th>Điện thoại</th>
@@ -27,15 +22,9 @@ $avatarFemale = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($students as $key => $student) { 
-                    $isFemale = (mb_strtolower(trim($student->gender)) == 'nữ');
-                    $avatarUrl = $isFemale ? $avatarFemale : $avatarMale;
-                ?>
+                <?php foreach ($students as $key => $student) { ?>
                 <tr>
                     <td><?= ($key + 1); ?></td>
-                    <td class="text-center">
-                        <img src="<?= $avatarUrl ?>" alt="Avatar" class="avatar-frame">
-                    </td>
                     <td><strong><?= htmlspecialchars($student->studentCode); ?></strong></td>
                     <td><?= htmlspecialchars($student->fullName); ?></td>
                     <td><?= htmlspecialchars($student->phone ?? ""); ?></td>
