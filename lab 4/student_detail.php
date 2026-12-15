@@ -1,6 +1,10 @@
 <?php
-require_once __DIR__ . "/dao/StudentDAO.php";
-$studentDAO = new StudentDAO();
+// Code cũ Lab 04 (MySQLi) - Comment lại
+// require_once __DIR__ . "/dao/StudentDAO.php";
+// $studentDAO = new StudentDAO();
+
+// Code mới Lab 05 (PDO)
+require_once __DIR__ . "/dao/StudentDAOPDO.php";
 
 if (!isset($_GET["id"])) {
     header("Location: student_index.php");
@@ -8,7 +12,13 @@ if (!isset($_GET["id"])) {
 }
 
 $id = (int)$_GET["id"];
-$student = $studentDAO->getById($id);
+$student = null;
+try {
+    $studentDAO = new StudentDAOPDO();
+    $student = $studentDAO->getById($id);
+} catch (PDOException $e) {
+    echo "Lỗi: " . $e->getMessage();
+}
 require_once __DIR__ . "/includes/header.php";
 ?>
 <main class="container" style="margin-bottom: 40px;">

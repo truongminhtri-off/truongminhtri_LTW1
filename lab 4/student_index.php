@@ -1,9 +1,21 @@
 <?php
-require_once __DIR__ . "/dao/StudentDAO.php";
-$studentDAO = new StudentDAO();
-$students = $studentDAO->getAll();
+// Code cũ Lab 04 (MySQLi) - Comment lại theo yêu cầu
+// require_once __DIR__ . "/dao/StudentDAO.php";
+// $studentDAO = new StudentDAO();
+// $students = $studentDAO->getAll();
+
+// Code mới Lab 05 (PDO)
+require_once __DIR__ . "/dao/StudentDAOPDO.php";
+$students = [];
+try {
+    $studentDAO = new StudentDAOPDO();
+    $students = $studentDAO->getAll();
+} catch (PDOException $e) {
+    echo "Lỗi: " . $e->getMessage();
+}
 require_once __DIR__ . "/includes/header.php";
 ?>
+
 <main class="container" style="margin-bottom: 40px;">
     <section class="card">
         <div class="d-flex justify-content-between align-items-center mb-3">

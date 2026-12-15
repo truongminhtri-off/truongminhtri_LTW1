@@ -1,18 +1,21 @@
 <?php
-require_once __DIR__ . "/dao/StudentDAO.php";
+// Code cũ Lab 04 (MySQLi) - Comment lại
+// require_once __DIR__ . "/dao/StudentDAO.php";
+
+// Code mới Lab 05 (PDO)
+require_once __DIR__ . "/dao/StudentDAOPDO.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["id"])) {
     $id = (int)$_POST["id"];
-    $studentDAO = new StudentDAO();
-    $student = $studentDAO->getById($id);
-
-    if ($student != null) {
-        if ($studentDAO->delete($id)) {
+    try {
+        $studentDAO = new StudentDAOPDO();
+        $student = $studentDAO->getById($id);
+        if ($student != null && $studentDAO->delete($id)) {
             header("Location: student_index.php");
             exit;
-        } else {
-            die("Xóa sinh viên thất bại!");
         }
+    } catch (PDOException $e) {
+        die("Lỗi xóa sinh viên: " . $e->getMessage());
     }
 }
 

@@ -26,3 +26,16 @@
 ### 6. Mục đích của Export và Import cơ sở dữ liệu
 * **Export:** Xuất cấu trúc và dữ liệu ra file `.sql` nhằm mục đích sao lưu (backup) hoặc chuyển dữ liệu sang máy khác.
 * **Import:** Nhập dữ liệu từ file `.sql` vào MySQL để khôi phục (restore) cơ sở dữ liệu.
+---
+# BÁO CÁO THỰC HÀNH LAB 05 - PDO
+
+### 1. So sánh PDO kết nối và truy vấn giữa MySQL và SQLite
+* **Giống nhau:** Đều dùng chung các phương thức PDO (`new PDO()`, `prepare()`, `execute()`, `query()`, `fetch()`, `fetchAll(PDO::FETCH_ASSOC)`), bắt lỗi bằng `PDOException` và đóng kết nối bằng `$conn = null`.
+* **Khác nhau:**
+  * **Chuỗi DSN:** MySQL cần `mysql:host=...;port=...;dbname=...` kèm tài khoản `username`, `password`; trong khi SQLite chỉ cần đường dẫn tới file `sqlite:đường_dẫn_file.sqlite`, không cần chạy server riêng hay mật khẩu.
+  * **Cú pháp SQL:** MySQL dùng `INT AUTO_INCREMENT`, còn SQLite dùng `INTEGER PRIMARY KEY AUTOINCREMENT`.
+
+### 2. So sánh chuỗi kết nối DSN giữa MySQL, SQLite và SQL Server
+* **MySQL:** `mysql:host=localhost;port=3306;dbname=ten_db;charset=utf8mb4`
+* **SQLite:** `sqlite:/duong_dan/ten_file.sqlite`
+* **SQL Server:** `sqlsrv:Server=localhost;Database=ten_db`
